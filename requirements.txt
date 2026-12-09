@@ -1,0 +1,5 @@
+# Legacy TensorFlow 1.x runtime dependencies (compatible with Release 2.0 checkpoints)
+tensorflow>=1.12.0,<2.0.0
+numpy>=1.16.3,<2.0.0
+opencv-python>=4.0.0
+matplotlib>=3.0.0

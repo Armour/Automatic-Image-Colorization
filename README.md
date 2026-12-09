@@ -1,14 +1,27 @@
 # Automatic Image Colorization
 
+[![CI](https://github.com/Armour/Automatic-Image-Colorization/actions/workflows/ci.yml/badge.svg)](https://github.com/Armour/Automatic-Image-Colorization/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Template from jarvis](https://img.shields.io/badge/Hi-Jarvis-ff69b4.svg)](https://github.com/Armour/Jarvis)
 
 ## Overview
 
-This is a TensorFlow implementation of the Residual Encoder Network based on [Automatic Colorization](http://tinyclouds.org/colorize/) and the pre-trained VGG16 model from [https://github.com/machrisaa/tensorflow-vgg](https://github.com/machrisaa/tensorflow-vgg)
+This is a TensorFlow 1.x implementation of the Residual Encoder Network based on [Automatic Colorization](http://tinyclouds.org/colorize/) and the pre-trained VGG16 model from [https://github.com/machrisaa/tensorflow-vgg](https://github.com/machrisaa/tensorflow-vgg).
 
-**For latest TensorFlow with [estimator](https://www.tensorflow.org/guide/estimators) support, check [tf-1.12](https://github.com/Armour/Automatic-Image-Colorization/tree/tf-1.12) branch. (still under development, the training code is working now)**
+> **Note:** This codebase targets **TensorFlow 1.x** (`tensorflow>=1.12,<2.0`) to preserve full compatibility with the pre-trained [Release 2.0](https://github.com/Armour/Automatic-Image-Colorization/releases/tag/2.0) checkpoints.
+
+## Requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+## Dataset Format
+
+* Provide **color JPEG images** (`.jpg` / `.jpeg`) in `training_dir` / `testing_dir` (configured in `config.py`).
+* Non-JPEG files are automatically skipped; when `debug = False`, grayscale images are automatically filtered out.
+* No manual resizing or color-space preprocessing is required — `read_input.py` automatically resizes images to `224x224` and converts between RGB and YUV during training/testing.
 
 ## Structure
 

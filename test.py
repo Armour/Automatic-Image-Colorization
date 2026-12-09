@@ -7,6 +7,7 @@ __author__ = 'Chong Guo <armourcy@email.com>'
 __copyright__ = 'Copyright 2018, Chong Guo'
 __license__ = 'GPL'
 
+import os
 import numpy as np
 import tensorflow as tf
 from matplotlib import pyplot as plt
@@ -17,6 +18,9 @@ from image_helper import concat_images
 
 
 if __name__ == '__main__':
+    # Ensure output directory exists
+    os.makedirs(os.path.join(testing_summary, "images"), exist_ok=True)
+
     # Init model
     is_training, _, _, loss, predict_rgb, color_image_rgb, gray_image, file_paths = init_model(train=False)
 
